@@ -50,7 +50,7 @@ function cleanup() {
 setInterval(cleanup, 5 * 60 * 1000);
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.static(__dirname));
 
 // ---------- UPLOAD ----------
 app.post('/api/upload', upload.array('files', MAX_FILES), (req, res) => {
